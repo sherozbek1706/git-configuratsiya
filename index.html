@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git va GitHub — Darslik</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- 1. KIRISH OYNASI (ISM VA KOD) -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-box">
+      <h1>Git &amp; GitHub Darsligi</h1>
+      <p class="subtitle">Ustoz aytgan kodni va ismingizni yozib kiring</p>
+
+      <form id="joinForm" autocomplete="off">
+        <label for="nameInput">Ismingiz</label>
+        <input type="text" id="nameInput" placeholder="Ismingizni yozing..." required />
+
+        <label for="codeInput">Dars kodi (4 ta raqam)</label>
+        <input type="text" id="codeInput" class="code-field" placeholder="0000" maxlength="4" required />
+
+        <p class="error-msg" id="errorMsg" hidden></p>
+
+        <button type="submit" class="btn btn-black btn-full">Darsga kirish &rarr;</button>
+      </form>
+
+      <div class="divider"><span>yoki</span></div>
+
+      <button type="button" class="btn btn-white btn-full" id="teacherBtn">
+        Ustoz bo'lib kirish (Kod generatsiya qilish)
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. ASOSIY DARSLIK OYNASI -->
+  <div class="app-screen" id="appScreen" hidden>
+    <!-- YUQORI QISM -->
+    <header class="header">
+      <div class="header-left">
+        <strong class="logo">GIT DARSLIK</strong>
+        <span class="badge" id="userBadge">👤 O'quvchi</span>
+      </div>
+      <div class="header-right">
+        <span class="code-badge">KOD: <strong id="activeCodeText">----</strong></span>
+        <button class="btn-small" id="exitBtn">Chiqish</button>
+      </div>
+    </header>
+
+    <!-- USTOZ PANELI (FAQAT USTOZGA KO'RINADI) -->
+    <section class="teacher-box" id="teacherBox" hidden>
+      <div class="teacher-top">
+        <div>
+          <span class="small-label">O'QUVCHILAR UCHUN KOD:</span>
+          <div class="huge-code" id="teacherBigCode">----</div>
+        </div>
+        <div class="teacher-actions">
+          <button class="btn-small" id="newCodeBtn">Yangi kod yaratish ↻</button>
+        </div>
+      </div>
+
+      <div class="students-area">
+        <div class="small-label">KIRGAN O'QUVCHILAR (<span id="studentCount">0</span>):</div>
+        <div class="students-list" id="studentsList">
+          <span class="muted">Hali hech kim kirmadi. Kodni o'quvchilarga ayting.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- QADAMLAR RAQAMI (1, 2, 3, 4, 5) -->
+    <div class="steps-bar" id="stepsBar">
+      <button class="step-dot active" data-step="1">1-qadam</button>
+      <button class="step-dot" data-step="2">2-qadam</button>
+      <button class="step-dot" data-step="3">3-qadam</button>
+      <button class="step-dot" data-step="4">4-qadam</button>
+      <button class="step-dot" data-step="5">5-qadam</button>
+    </div>
+
+    <!-- DARS QADAMLARI -->
+    <main class="lesson-box">
+
+      <!-- 1-QADAM -->
+      <section class="step-page" data-step="1">
+        <h2>1-qadam: Git sozlamalari (Ism va Email)</h2>
+        <p class="desc">Terminalga quyidagi buyruqlarni ketma-ket yozamiz:</p>
+
+        <div class="cmd-card">
+          <div class="cmd-row">
+            <code>git config --global user.name "USERNAME"</code>
+            <button class="copy-btn" data-copy='git config --global user.name "USERNAME"'>Nusxalash</button>
+          </div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-row">
+            <code>git config --global user.email "EMAIL"</code>
+            <button class="copy-btn" data-copy='git config --global user.email "EMAIL"'>Nusxalash</button>
+          </div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-row">
+            <code>git config --global --list</code>
+            <button class="copy-btn" data-copy="git config --global --list">Nusxalash</button>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <div class="small-label">CHIQADIGAN NATIJA:</div>
+          <pre>user.name=yourusername
+user.email=your@email.com</pre>
+        </div>
+      </section>
+
+      <!-- 2-QADAM -->
+      <section class="step-page" data-step="2" hidden>
+        <h2>2-qadam: Eski GitHub profilni o'chirish</h2>
+        <p class="desc">Kompyuterda eski GitHub qolib ketgan bo'lsa, uni o'chiramiz:</p>
+
+        <div class="info-card">
+          <p><strong>1.</strong> Klaviaturadan <strong>Windows + R</strong> ni bosing va buni yozing:</p>
+          <div class="cmd-card">
+            <div class="cmd-row">
+              <code>control keymgr.dll</code>
+              <button class="copy-btn" data-copy="control keymgr.dll">Nusxalash</button>
+            </div>
+          </div>
+
+          <p><strong>2. Credential Manager ochiladi:</strong></p>
+          <ul class="simple-list">
+            <li><strong>Windows Credentials</strong> bo'limiga kir.</li>
+            <li><code>git:https://github.com</code> yoki <code>github.com</code> yozuvini top.</li>
+            <li>Uni ochib, <strong>Remove</strong> ni bos.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3-QADAM -->
+      <section class="step-page" data-step="3" hidden>
+        <h2>3-qadam: Git'ni ishga tushirish va saqlash</h2>
+        <p class="desc">Loyiha papkasida terminalni ochib, shu 3 ta buyruqni yozamiz:</p>
+
+        <div class="cmd-card">
+          <div class="cmd-row">
+            <code>git init</code>
+            <button class="copy-btn" data-copy="git init">Nusxalash</button>
+          </div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-row">
+            <code>git add .</code>
+            <button class="copy-btn" data-copy="git add .">Nusxalash</button>
+          </div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-row">
+            <code>git commit -m "first commit"</code>
+            <button class="copy-btn" data-copy='git commit -m "first commit"'>Nusxalash</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-QADAM -->
+      <section class="step-page" data-step="4" hidden>
+        <h2>4-qadam: Endi GitHub'dan repo ochamiz</h2>
+
+        <div class="info-card">
+          <ul class="simple-list">
+            <li><strong>1.</strong> <a href="https://github.com/new" target="_blank">github.com</a> saytiga kirib <strong>New repository</strong> tugmasini bosamiz.</li>
+            <li><strong>2.</strong> Repository nomini yozamiz (masalan: <code>github-dars</code>).</li>
+            <li><strong>3.</strong> Pastdagi <strong>Create repository</strong> tugmasini bosamiz.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5-QADAM -->
+      <section class="step-page" data-step="5" hidden>
+        <h2>5-qadam: GitHub'ga ulash va yuklash (Push)</h2>
+        <p class="desc">Ochilgan repo linkini ulab, kodlarni GitHub'ga jo'natamiz:</p>
+
+        <div class="cmd-card">
+          <div class="cmd-row">
+            <code>git remote add origin https://github.com/sherozbek1706/github-dars.git</code>
+            <button class="copy-btn" data-copy="git remote add origin https://github.com/sherozbek1706/github-dars.git">Nusxalash</button>
+          </div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-row">
+            <code>git branch -M main</code>
+            <button class="copy-btn" data-copy="git branch -M main">Nusxalash</button>
+          </div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-row">
+            <code>git push -u origin main</code>
+            <button class="copy-btn" data-copy="git push -u origin main">Nusxalash</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASTKI TUGMALAR -->
+      <div class="nav-buttons">
+        <button class="btn btn-white" id="prevBtn" disabled>&larr; Oldingi</button>
+        <span class="step-indicator" id="stepCounter">1 / 5</span>
+        <button class="btn btn-black" id="nextBtn">Keyingi qadam &rarr;</button>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
